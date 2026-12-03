@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import BrunchReservationForm from "../../../components/BrunchReservationForm";
+import PublishedBrunchMenus from "../../../components/PublishedBrunchMenus";
 import PageIntro from "../../../components/PageIntro";
 import {
   Locale,
@@ -50,6 +51,7 @@ export default async function BrunchPage(props: { params: Promise<{ locale: Loca
       <PageIntro title={content.brunchPage.title} description={content.brunchPage.intro} />
 
       <section className="container space-y-10">
+        <PublishedBrunchMenus locale={params.locale} />
         <BrunchReservationForm locale={params.locale} />
 
         <div className="grid gap-px bg-espresso/10 lg:grid-cols-[0.9fr_1.1fr]">

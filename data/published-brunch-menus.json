@@ -1,0 +1,225 @@
+[
+  {
+    "date": "2026-12-13",
+    "startsAt": "2026-12-13T08:45:00.000Z",
+    "endsAt": "2026-12-13T12:30:00.000Z",
+    "items": {
+      "fr": [
+        {
+          "id": "8a2ad870-4718-4b6a-b04a-70f8052b9e65",
+          "category": "drinks",
+          "name": "Americano",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "5210574d-cbff-422a-9d95-4990a9185935",
+          "category": "drinks",
+          "name": "Cappuccino",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "6f1c77c6-f468-4c71-abfd-ea4b23810311",
+          "category": "drinks",
+          "name": "Glögi à la française",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "48fcba49-93de-4950-afa2-96fdfc07ba87",
+          "category": "drinks",
+          "name": "Jus vitaminé",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "bf9187c3-cced-43cc-b24c-295012210733",
+          "category": "savory",
+          "name": "Charcuteries et fromages",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "ab42bced-3344-47c2-aa08-c310d62fb620",
+          "category": "savory",
+          "name": "Brioche française au porc longuement mijoté",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "d833b3a5-42bf-4ec6-b4ff-7a5cc13a00c5",
+          "category": "savory",
+          "name": "Salade de pommes et noix au fromage Gran Kuusamo",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "8b8bd49b-8596-47be-a4d3-807baa31abfb",
+          "category": "sweet",
+          "name": "Croissant",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "80974133-3d5d-4f7a-b7e1-c2e9b389e262",
+          "category": "sweet",
+          "name": "Yaourt aux pousses d’épicéa de Pitkäsen Maalaisjuustola et granola maison",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "8d76db83-1c64-4fa1-9895-4dd8cf5a9b96",
+          "category": "sweet",
+          "name": "Opéra",
+          "description": "",
+          "locale": "fr"
+        }
+      ],
+      "en": [
+        {
+          "id": "8a2ad870-4718-4b6a-b04a-70f8052b9e65",
+          "category": "drinks",
+          "name": "Americano",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "5210574d-cbff-422a-9d95-4990a9185935",
+          "category": "drinks",
+          "name": "Cappuccino",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "6f1c77c6-f468-4c71-abfd-ea4b23810311",
+          "category": "drinks",
+          "name": "French-style glögi",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "48fcba49-93de-4950-afa2-96fdfc07ba87",
+          "category": "drinks",
+          "name": "Vitamin juice",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "bf9187c3-cced-43cc-b24c-295012210733",
+          "category": "savory",
+          "name": "Cold cuts and cheeses",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "ab42bced-3344-47c2-aa08-c310d62fb620",
+          "category": "savory",
+          "name": "French brioche with slow-cooked pork",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "d833b3a5-42bf-4ec6-b4ff-7a5cc13a00c5",
+          "category": "savory",
+          "name": "Apple and walnut salad with Gran Kuusamo cheese",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "8b8bd49b-8596-47be-a4d3-807baa31abfb",
+          "category": "sweet",
+          "name": "Croissant",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "80974133-3d5d-4f7a-b7e1-c2e9b389e262",
+          "category": "sweet",
+          "name": "Pitkäsen Maalaisjuustola spruce tip yoghurt with homemade granola",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "8d76db83-1c64-4fa1-9895-4dd8cf5a9b96",
+          "category": "sweet",
+          "name": "Opera",
+          "description": "",
+          "locale": "en"
+        }
+      ],
+      "fi": [
+        {
+          "id": "8a2ad870-4718-4b6a-b04a-70f8052b9e65",
+          "category": "drinks",
+          "name": "Americano",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "5210574d-cbff-422a-9d95-4990a9185935",
+          "category": "drinks",
+          "name": "Cappuccino",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "6f1c77c6-f468-4c71-abfd-ea4b23810311",
+          "category": "drinks",
+          "name": "Glögi ranskalaisittain",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "48fcba49-93de-4950-afa2-96fdfc07ba87",
+          "category": "drinks",
+          "name": "Vitamiinimehu",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "bf9187c3-cced-43cc-b24c-295012210733",
+          "category": "savory",
+          "name": "Leikkeleet ja juustot",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "ab42bced-3344-47c2-aa08-c310d62fb620",
+          "category": "savory",
+          "name": "Ranskalainen briossi ylikypsällä porsaalla höystettynä",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "d833b3a5-42bf-4ec6-b4ff-7a5cc13a00c5",
+          "category": "savory",
+          "name": "Omena-saksanpähkinäsalaatti Gran Kuusamo-juustolla höystettynä",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "8b8bd49b-8596-47be-a4d3-807baa31abfb",
+          "category": "sweet",
+          "name": "Croissant",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "80974133-3d5d-4f7a-b7e1-c2e9b389e262",
+          "category": "sweet",
+          "name": "Pitkäsen Maalaisjuustolan kuusenkerkkäjogurttia ja talon granolaa",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "8d76db83-1c64-4fa1-9895-4dd8cf5a9b96",
+          "category": "sweet",
+          "name": "Ooppera",
+          "description": "",
+          "locale": "fi"
+        }
+      ]
+    }
+  }
+]
