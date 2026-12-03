@@ -34,13 +34,6 @@ type BrunchDate = {
   }>;
 };
 
-type BrunchMenuItem = {
-  id: string;
-  category: "drinks" | "sweet" | "savory";
-  name: string;
-  description: string;
-};
-
 type BrunchOffer = BrunchOfferSummary;
 
 type FormState = {
@@ -96,15 +89,12 @@ const labelsByLocale: Record<
     paymentNote: string;
     bookingTotal: string;
     offer: string;
-    menuTitle: string;
-    noMenu: string;
     slotFullTitle: string;
     slotFullBody: string;
     chooseAlternate: (time: string) => string;
     chooseWaitlist: string;
     noAlternate: string;
     soldOut: string;
-    menuUpdating: string;
     serviceUnavailable: string;
   }
 > = {
@@ -139,8 +129,6 @@ const labelsByLocale: Record<
     paymentNote: "Aucun montant n’est débité lors de la confirmation.",
     bookingTotal: "Total de la réservation",
     offer: "Offre brunch",
-    menuTitle: "Menu du brunch",
-    noMenu: "Le menu sera publié prochainement. Vous pouvez déjà réserver.",
     slotFullTitle: "Ce service est complet",
     slotFullBody:
       "Le créneau choisi n'a plus de disponibilité pour cette taille de table. Vous pouvez choisir un autre service disponible ou rester sur liste d'attente pour ce créneau.",
@@ -148,8 +136,6 @@ const labelsByLocale: Record<
     chooseWaitlist: "Me placer sur liste d'attente",
     noAlternate: "Aucun autre service disponible pour cette taille de table.",
     soldOut: "Complet",
-    menuUpdating:
-      "Menu en cours de mise à jour. Merci de réessayer dans quelques instants.",
     serviceUnavailable:
       "Le service de réservation est temporairement indisponible. Merci de réessayer.",
   },
@@ -183,8 +169,6 @@ const labelsByLocale: Record<
     paymentNote: "No payment is taken when you confirm.",
     bookingTotal: "Booking total",
     offer: "Brunch offer",
-    menuTitle: "Brunch menu",
-    noMenu: "The menu will be published soon. You can already book your table.",
     slotFullTitle: "This service is full",
     slotFullBody:
       "The selected time no longer has availability for this table size. You can choose another available service or stay on the waiting list for this time.",
@@ -192,8 +176,6 @@ const labelsByLocale: Record<
     chooseWaitlist: "Join the waiting list",
     noAlternate: "No other service is available for this table size.",
     soldOut: "Sold out",
-    menuUpdating:
-      "The menu is being updated. Please try again in a few moments.",
     serviceUnavailable:
       "The booking service is temporarily unavailable. Please try again.",
   },
@@ -227,8 +209,6 @@ const labelsByLocale: Record<
     paymentNote: "Vahvistuksen yhteydessä ei veloiteta maksua.",
     bookingTotal: "Varauksen kokonaishinta",
     offer: "Brunssitarjous",
-    menuTitle: "Brunssimenu",
-    noMenu: "Brunssimenu julkaistaan pian. Voit varata pöydän jo nyt.",
     slotFullTitle: "Tämä kattaus on täynnä",
     slotFullBody:
       "Valitussa kattauksessa ei ole enää tilaa tälle henkilömäärälle. Voit valita toisen vapaan kattauksen tai jäädä jonotuslistalle tähän aikaan.",
@@ -236,7 +216,6 @@ const labelsByLocale: Record<
     chooseWaitlist: "Liity jonotuslistalle",
     noAlternate: "Toista vapaata kattausta ei ole tälle henkilömäärälle.",
     soldOut: "Täynnä",
-    menuUpdating: "Ruokalistaa päivitetään. Yritä hetken kuluttua uudelleen.",
     serviceUnavailable:
       "Varauspalvelu ei ole tilapäisesti käytettävissä. Yritä uudelleen.",
   },
@@ -275,10 +254,7 @@ export default function BrunchReservationForm({ locale }: { locale: Locale }) {
   const [codeSending, setCodeSending] = useState(false);
   const [verificationError, setVerificationError] = useState("");
   const currentChallenge = challenge?.email === form.email.trim() ? challenge : null;
-  const [menuItems, setMenuItems] = useState<BrunchMenuItem[]>([]);
   const [datesError, setDatesError] = useState(false);
-  const [menuError, setMenuError] = useState(false);
-  const [menuLoading, setMenuLoading] = useState(false);
   const [message, setMessage] = useState<{
     kind: "success" | "error";
     text: string;
@@ -333,37 +309,6 @@ export default function BrunchReservationForm({ locale }: { locale: Locale }) {
     [dates, form.date],
   );
   const slots = selectedDate?.slots ?? [];
-
-  useEffect(() => {
-    let cancelled = false;
-    async function loadMenu() {
-      if (!form.date) return;
-      setMenuLoading(true);
-      setMenuError(false);
-      setMenuItems([]);
-      try {
-        const response = await fetch(
-          `/api/brunch/menu?date=${encodeURIComponent(form.date)}&locale=${encodeURIComponent(locale)}`,
-          { cache: "no-store" },
-        );
-        const payload = (await response.json()) as {
-          ok?: boolean;
-          items?: BrunchMenuItem[];
-        } | null;
-        if (!response.ok || payload?.ok !== true || !Array.isArray(payload.items))
-          throw new Error("menu_unavailable");
-        if (!cancelled) setMenuItems(payload.items);
-      } catch {
-        if (!cancelled) setMenuError(true);
-      } finally {
-        if (!cancelled) setMenuLoading(false);
-      }
-    }
-    void loadMenu();
-    return () => {
-      cancelled = true;
-    };
-  }, [form.date, locale]);
 
   async function requestEmailCode() {
     if (codeSending || !formRef.current) return;
@@ -572,18 +517,6 @@ export default function BrunchReservationForm({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          <BrunchMenuPanel
-            title={labels.menuTitle}
-            items={menuItems}
-            locale={locale}
-            emptyText={
-              menuLoading
-                ? labels.loading
-                : menuError
-                  ? labels.menuUpdating
-                  : labels.noMenu
-            }
-          />
         </div>
       </div>
 
@@ -853,55 +786,5 @@ export default function BrunchReservationForm({ locale }: { locale: Locale }) {
         ) : null}
       </div>
     </form>
-  );
-}
-
-function BrunchMenuPanel({
-  title,
-  items,
-  locale,
-  emptyText,
-}: {
-  title: string;
-  items: BrunchMenuItem[];
-  locale: Locale;
-  emptyText: string;
-}) {
-  const labels: Record<BrunchMenuItem["category"], string> = {
-    drinks:
-      locale === "en" ? "Drinks" : locale === "fi" ? "Juomat" : "Boissons",
-    sweet: locale === "en" ? "Sweet" : locale === "fi" ? "Makea" : "Sucré",
-    savory: locale === "en" ? "Savory" : locale === "fi" ? "Suolainen" : "Salé",
-  };
-  if (!items.length)
-    return (
-      <div className="border border-white/10 p-4 text-center text-sm text-white/65">
-        {emptyText}
-      </div>
-    );
-  return (
-    <div className="space-y-5 border border-white/10 p-5 text-center">
-      <div className="font-serif text-3xl text-white">{title}</div>
-      {(["drinks", "sweet", "savory"] as const).map((category) => {
-        const categoryItems = items.filter(
-          (item) => item.category === category,
-        );
-        if (!categoryItems.length) return null;
-        return (
-          <div key={category}>
-            <div className="mb-2 text-xs font-medium uppercase tracking-[0.24em] text-gold">
-              {labels[category]}
-            </div>
-            <div className="space-y-2">
-              {categoryItems.map((item) => (
-                <div key={item.id}>
-                  <div className="font-medium text-white">{item.name}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        );
-      })}
-    </div>
   );
 }
