@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { toquehubReservationsApiUrl } from "../lib/planning-api.ts";
-import { toquehubFetch } from "../lib/toquehub-fetch.ts";
+import { toquehubFetch, toquehubReadJson } from "../lib/toquehub-fetch.ts";
 
 test("ToqueHub configuration fails closed and never falls back to Fly", () => {
   const saved = process.env.TOQUEHUB_RESERVATIONS_API_BASE;
@@ -79,6 +79,45 @@ test("network failures retry reads only; writes are never replayed and logs reda
     console.error = savedLog;
     if (savedBase === undefined)
       delete process.env.TOQUEHUB_RESERVATIONS_API_BASE;
+    else process.env.TOQUEHUB_RESERVATIONS_API_BASE = savedBase;
+  }
+});
+
+
+test("retries a successful response whose JSON body was interrupted", async () => {
+  const savedFetch = globalThis.fetch;
+  const savedLog = console.error;
+  const savedBase = process.env.TOQUEHUB_RESERVATIONS_API_BASE;
+  let calls = 0;
+  try {
+    process.env.TOQUEHUB_RESERVATIONS_API_BASE = "https://example.com";
+    console.error = () => {};
+    globalThis.fetch = async () => {
+      if (++calls === 1) {
+        return new Response(new ReadableStream({
+          start(controller) {
+            controller.error(new DOMException("body timed out", "TimeoutError"));
+          },
+        }));
+      }
+      return Response.json({ dates: [{ date: "2026-12-13" }] });
+    };
+    assert.deepEqual(await toquehubReadJson("/api/public/v1/reservations/offers/brunch"), {
+      ok: true, status: 200, data: { dates: [{ date: "2026-12-13" }] },
+    });
+    assert.equal(calls, 2);
+
+    calls = 0;
+    globalThis.fetch = async () => {
+      calls++;
+      return new Response("{");
+    };
+    await assert.rejects(toquehubReadJson("/api/public/v1/reservations/offers/brunch"));
+    assert.equal(calls, 2);
+  } finally {
+    globalThis.fetch = savedFetch;
+    console.error = savedLog;
+    if (savedBase === undefined) delete process.env.TOQUEHUB_RESERVATIONS_API_BASE;
     else process.env.TOQUEHUB_RESERVATIONS_API_BASE = savedBase;
   }
 });

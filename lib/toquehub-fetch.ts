@@ -2,7 +2,24 @@ import { randomUUID } from "node:crypto";
 import { toquehubReservationsApiUrl } from "./planning-api.ts";
 
 // Do not log request bodies, query strings, cancellation tokens or raw errors.
-export async function toquehubFetch(path: string, init: RequestInit = {}) {
+export function toquehubFetch(path: string, init: RequestInit = {}) {
+  return requestToquehub(path, init, async (response) => response);
+}
+
+export function toquehubReadJson(path: string) {
+  return requestToquehub(path, {}, async (response) => ({
+    ok: response.ok,
+    status: response.status,
+    // Keep successful body reads inside the GET retry and timeout.
+    data: response.ok ? await response.json() : await response.json().catch(() => null),
+  }));
+}
+
+async function requestToquehub<T>(
+  path: string,
+  init: RequestInit,
+  read: (response: Response) => Promise<T>,
+) {
   const correlationId = randomUUID();
   const started = Date.now();
   const method = init.method ?? "GET";
@@ -34,7 +51,7 @@ export async function toquehubFetch(path: string, init: RequestInit = {}) {
           ...Object.fromEntries(new Headers(init.headers)),
           "X-Request-ID": correlationId,
         },
-        signal: AbortSignal.timeout(8000),
+        signal: AbortSignal.timeout(12_000),
       });
       if (response.status >= 500) {
         console.error(
@@ -55,7 +72,7 @@ export async function toquehubFetch(path: string, init: RequestInit = {}) {
           continue;
         }
       }
-      return response;
+      return await read(response);
     } catch (error) {
       const cause = (error as { cause?: { code?: string } })?.cause?.code;
       const name = (error as { name?: string })?.name;

@@ -3,7 +3,7 @@ import {
   buildBrunchDatesResponse,
   buildBrunchMenuResponse,
 } from "../../../../lib/brunch-widget";
-import { toquehubFetch } from "../../../../lib/toquehub-fetch";
+import { toquehubReadJson } from "../../../../lib/toquehub-fetch";
 
 export const dynamic = "force-dynamic";
 
@@ -11,11 +11,11 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const headers = { "Cache-Control": "no-store" };
   try {
-    const response = await toquehubFetch(
+    const response = await toquehubReadJson(
       "/api/public/v1/reservations/offers/brunch/availability",
     );
     if (!response.ok) throw new Error("upstream");
-    const offer = await response.json();
+    const offer = response.data;
     const dates = buildBrunchDatesResponse(offer);
     if (!dates.items.length) throw new Error("no published dates");
     const menus = dates.items.map(({ date }) => {

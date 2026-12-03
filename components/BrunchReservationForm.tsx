@@ -346,12 +346,13 @@ export default function BrunchReservationForm({ locale }: { locale: Locale }) {
           `/api/brunch/menu?date=${encodeURIComponent(form.date)}&locale=${encodeURIComponent(locale)}`,
           { cache: "no-store" },
         );
-        const payload = (await response.json().catch(() => ({}))) as {
+        const payload = (await response.json()) as {
+          ok?: boolean;
           items?: BrunchMenuItem[];
-        };
-        if (!response.ok) throw new Error("menu_unavailable");
-        if (!cancelled)
-          setMenuItems(Array.isArray(payload.items) ? payload.items : []);
+        } | null;
+        if (!response.ok || payload?.ok !== true || !Array.isArray(payload.items))
+          throw new Error("menu_unavailable");
+        if (!cancelled) setMenuItems(payload.items);
       } catch {
         if (!cancelled) setMenuError(true);
       } finally {
