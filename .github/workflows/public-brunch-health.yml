@@ -1,10 +1,11 @@
 name: Public brunch health
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '17,47 * * * *'
 permissions:
   contents: read
+concurrency:
+  group: public-brunch-health
+  cancel-in-progress: false
 jobs:
   public-read-only:
     runs-on: ubuntu-latest
