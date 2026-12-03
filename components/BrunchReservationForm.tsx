@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   CalendarDays,
   CheckCircle2,
@@ -238,7 +238,13 @@ function getReservationService(time: string) {
   return time === "13:00" ? "service_2" : "service_1";
 }
 
-export default function BrunchReservationForm({ locale }: { locale: Locale }) {
+export default function BrunchReservationForm({
+  locale,
+  menu,
+}: {
+  locale: Locale;
+  menu: ReactNode;
+}) {
   const labels = labelsByLocale[locale] ?? labelsByLocale.fr;
   const verificationLabels = verificationCopy[locale];
   const [dates, setDates] = useState<BrunchDate[]>([]);
@@ -413,8 +419,11 @@ export default function BrunchReservationForm({ locale }: { locale: Locale }) {
     }
   }
 
+  const bookingReady = !loading && dates.length > 0;
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!bookingReady) return;
     if (!confirmOpen) {
       trackEvent("brunch_reservation_started", {
         language: locale,
@@ -429,24 +438,6 @@ export default function BrunchReservationForm({ locale }: { locale: Locale }) {
     await sendReservation();
   }
 
-  if (loading) {
-    return (
-      <div className="border border-espresso/10 bg-white/60 p-8 text-espresso/70">
-        <Loader2 className="mb-4 h-5 w-5 animate-spin text-gold" />
-        {labels.loading}
-      </div>
-    );
-  }
-
-  if (!dates.length) {
-    return (
-      <div className="border border-espresso/10 bg-white/70 p-8 text-espresso/70">
-        <CalendarDays className="mb-4 h-6 w-6 text-gold" />
-        {datesError ? labels.serviceUnavailable : labels.noDates}
-      </div>
-    );
-  }
-
   return (
     <form
       ref={formRef}
@@ -454,336 +445,351 @@ export default function BrunchReservationForm({ locale }: { locale: Locale }) {
       className="grid gap-px bg-espresso/10 lg:grid-cols-[0.8fr_1.2fr]"
     >
       <div className="bg-espresso p-8 text-white md:p-10">
-        <div className="space-y-6">
-          <label className="block">
-            <span className="mb-2 block text-xs uppercase tracking-[0.2em] text-white/55">
-              {labels.date}
-            </span>
-            <select
-              className="w-full border border-white/20 bg-white/10 px-4 py-3 text-sm text-white outline-none focus:border-gold"
-              value={form.date}
-              onChange={(event) => {
-                const nextDate = event.target.value;
-                const next = dates.find((item) => item.date === nextDate);
-                setForm((prev) => ({
-                  ...prev,
-                  date: nextDate,
-                  time:
-                    next?.slotAvailability?.find((slot) => slot.available)
-                      ?.time ||
-                    next?.slots?.[0] ||
-                    "",
-                }));
-              }}
-            >
-              {dates.map((item) => (
-                <option
-                  key={item.date}
-                  value={item.date}
-                  className="text-espresso"
-                >
-                  {formatDate(item.date, locale)}
-                </option>
-              ))}
-            </select>
-          </label>
+        {bookingReady ? (
+          <div className="space-y-6">
+            <label className="block">
+              <span className="mb-2 block text-xs uppercase tracking-[0.2em] text-white/55">
+                {labels.date}
+              </span>
+              <select
+                className="w-full border border-white/20 bg-white/10 px-4 py-3 text-sm text-white outline-none focus:border-gold"
+                value={form.date}
+                onChange={(event) => {
+                  const nextDate = event.target.value;
+                  const next = dates.find((item) => item.date === nextDate);
+                  setForm((prev) => ({
+                    ...prev,
+                    date: nextDate,
+                    time:
+                      next?.slotAvailability?.find((slot) => slot.available)
+                        ?.time ||
+                      next?.slots?.[0] ||
+                      "",
+                  }));
+                }}
+              >
+                {dates.map((item) => (
+                  <option
+                    key={item.date}
+                    value={item.date}
+                    className="text-espresso"
+                  >
+                    {formatDate(item.date, locale)}
+                  </option>
+                ))}
+              </select>
+            </label>
 
-          <div>
-            <span className="mb-3 block text-xs uppercase tracking-[0.2em] text-white/55">
-              {labels.time}
-            </span>
-            <div className="grid grid-cols-2 gap-3">
-              {slots.map((slot) => (
-                <button
-                  key={slot}
-                  type="button"
-                  className={`border px-4 py-5 text-center font-serif text-3xl transition ${
-                    form.time === slot
-                      ? "border-gold bg-gold text-white"
-                      : "border-white/20 bg-white/5 text-white hover:border-white/50"
-                  }`}
-                  onClick={() => setForm((prev) => ({ ...prev, time: slot }))}
-                >
-                  {slot}
-                  {selectedDate?.slotAvailability.find(
-                    (item) => item.time === slot,
-                  )?.available === false ? (
-                    <span className="mt-1 block font-sans text-[0.6rem] uppercase tracking-[0.18em]">
-                      {labels.soldOut}
-                    </span>
-                  ) : null}
-                </button>
-              ))}
+            <div>
+              <span className="mb-3 block text-xs uppercase tracking-[0.2em] text-white/55">
+                {labels.time}
+              </span>
+              <div className="grid grid-cols-2 gap-3">
+                {slots.map((slot) => (
+                  <button
+                    key={slot}
+                    type="button"
+                    className={`border px-4 py-5 text-center font-serif text-3xl transition ${
+                      form.time === slot
+                        ? "border-gold bg-gold text-white"
+                        : "border-white/20 bg-white/5 text-white hover:border-white/50"
+                    }`}
+                    onClick={() => setForm((prev) => ({ ...prev, time: slot }))}
+                  >
+                    {slot}
+                    {selectedDate?.slotAvailability.find(
+                      (item) => item.time === slot,
+                    )?.available === false ? (
+                      <span className="mt-1 block font-sans text-[0.6rem] uppercase tracking-[0.18em]">
+                        {labels.soldOut}
+                      </span>
+                    ) : null}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
-
-        </div>
+        ) : null}
+        {menu}
       </div>
 
       <div className="min-w-0 bg-white p-8 md:p-10">
-        <input type="text" name="companyWebsite" autoComplete="off" tabIndex={-1} hidden />
-        <p className="mb-6 text-[0.65rem] font-medium uppercase tracking-[0.3em] text-cafe">
-          {labels.detailsTitle}
-        </p>
-        <div className="grid gap-5">
-          <label>
-            <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-cafe">
-              {labels.fullName}
-            </span>
-            <input
-              className="w-full border border-espresso/15 px-4 py-3 outline-none focus:border-gold"
-              required
-              autoComplete="name"
-              maxLength={120}
-              value={form.fullName}
-              onChange={(event) =>
-                setForm((prev) => ({ ...prev, fullName: event.target.value }))
-              }
-            />
-          </label>
-          <div className="grid gap-5 md:grid-cols-2">
-            <label>
-              <span className="mb-2 flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-cafe">
-                <Mail className="h-3 w-3" />
-                {labels.email}
-              </span>
-              <input
-                className="w-full border border-espresso/15 px-4 py-3 outline-none focus:border-gold"
-                type="email"
-                required
-                autoComplete="email"
-                maxLength={254}
-                value={form.email}
-                onChange={(event) => {
-                  setChallenge(null);
-                  setEmailCode("");
-                  setSlotConflict(null);
-                  setForm((prev) => ({ ...prev, email: event.target.value }));
-                }}
-              />
-            </label>
-            <label>
-              <span className="mb-2 flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-cafe">
-                <Phone className="h-3 w-3" />
-                {labels.phone}
-              </span>
-              <input
-                className="w-full border border-espresso/15 px-4 py-3 outline-none focus:border-gold"
-                required
-                type="tel"
-                autoComplete="tel"
-                minLength={5}
-                maxLength={40}
-                value={form.phone}
-                onChange={(event) =>
-                  setForm((prev) => ({ ...prev, phone: event.target.value }))
-                }
-              />
-            </label>
-          </div>
-          <label>
-            <span className="mb-2 flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-cafe">
-              <Users className="h-3 w-3" />
-              {labels.partySize}
-            </span>
-            <input
-              className="w-full border border-espresso/15 px-4 py-3 outline-none focus:border-gold"
-              min="1"
-              max="20"
-              required
-              type="number"
-              value={form.partySize}
-              onChange={(event) =>
-                setForm((prev) => ({ ...prev, partySize: event.target.value }))
-              }
-            />
-          </label>
-          <label>
-            <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-cafe">
-              {labels.offer}
-            </span>
-            <select
-              className="w-full border border-espresso/15 px-4 py-3 outline-none focus:border-gold"
-              required
-              value={form.offerId}
-              onChange={(event) =>
-                setForm((prev) => ({
-                  ...prev,
-                  offerId: event.target.value,
-                }))
-              }
-            >
-              {offer ? (
-                <option value={offer.id}>
-                  {formatPublishedOfferLabel(offer, locale)}
-                </option>
-              ) : null}
-            </select>
-          </label>
-          <label>
-            <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-cafe">
-              {labels.allergies}{" "}
-              <span className="text-espresso/40">({labels.optional})</span>
-            </span>
-            <textarea
-              className="min-h-28 w-full border border-espresso/15 px-4 py-3 outline-none focus:border-gold"
-              maxLength={1000}
-              value={form.allergies}
-              onChange={(event) =>
-                setForm((prev) => ({ ...prev, allergies: event.target.value }))
-              }
-            />
-          </label>
-          {form.allergies.trim() && (
-            <label className="flex items-start gap-2 text-sm text-espresso/80">
-              <input
-                type="checkbox"
-                required
-                className="mt-1 accent-espresso"
-                checked={form.allergyConsent}
-                onChange={(event) => setForm((prev) => ({ ...prev, allergyConsent: event.target.checked }))}
-              />
-              <span>{allergyConsent[locale]}</span>
-            </label>
-          )}
-          <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-            <Link className="underline underline-offset-4" href={`/${locale}/${localizedRoutes.privacy[locale]}`}>
-              {legalContent[locale].privacy.title}
-            </Link>
-            <Link className="underline underline-offset-4" href={`/${locale}/${localizedRoutes.terms[locale]}`}>
-              {bookingTermsLinkLabel[locale]}
-            </Link>
-          </div>
-        </div>
-
-        {message ? (
-          <div
-            className={`mt-6 flex items-start gap-3 border p-4 text-sm ${message.kind === "success" ? "border-emerald-600/20 bg-emerald-50 text-emerald-900" : "border-red-600/20 bg-red-50 text-red-900"}`}
-          >
-            {message.kind === "success" ? (
-              <CheckCircle2 className="mt-0.5 h-4 w-4" />
-            ) : null}
-            <span>{message.text}</span>
-          </div>
-        ) : null}
-        {slotConflict ? (
-          <div className="mt-6 border border-gold/35 bg-gold/10 p-5 text-sm text-espresso">
-            <h3 className="font-serif text-2xl">{labels.slotFullTitle}</h3>
-            <p className="mt-2 text-espresso/75">{labels.slotFullBody}</p>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {slotConflict.alternateTime ? (
-                <button
-                  type="button"
-                  disabled={sending}
-                  className="bg-espresso px-4 py-3 text-xs uppercase tracking-[0.2em] text-white disabled:opacity-60"
-                  onClick={() => void sendReservation("alternate")}
-                >
-                  {labels.chooseAlternate(slotConflict.alternateTime)}
-                </button>
-              ) : (
-                <div className="border border-espresso/10 px-4 py-3 text-espresso/60">
-                  {labels.noAlternate}
-                </div>
-              )}
-              <button
-                type="button"
-                disabled={sending}
-                className="border border-espresso/20 px-4 py-3 text-xs uppercase tracking-[0.2em] disabled:opacity-60"
-                onClick={() => void sendReservation("waitlist")}
-              >
-                {labels.chooseWaitlist}
-              </button>
-            </div>
-          </div>
-        ) : null}
-
-        <button
-          type="submit"
-          disabled={sending}
-          className="mt-8 inline-flex w-full items-center justify-center bg-espresso px-8 py-4 text-xs font-medium uppercase tracking-[0.25em] text-white transition hover:bg-gold disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {sending ? labels.sending : labels.submit}
-        </button>
-        {confirmOpen ? (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-espresso/70 p-4">
-            <div className="max-h-[90svh] max-w-lg overflow-y-auto bg-white p-5 text-espresso shadow-2xl sm:p-8">
-              <h3 className="font-serif text-3xl">{labels.confirmTitle}</h3>
-              <p className="mt-4 text-espresso/75">{labels.confirmBody}</p>
-              {offer && (
-                <p className="mt-3 text-sm text-espresso/75">
-                  {formatDate(form.date, locale)} · {form.time} · {form.partySize} {labels.people}<br />
-                  {labels.bookingTotal}{": "}
-                  {(offer.pricePerPerson * Number(form.partySize)).toLocaleString(locale, { maximumFractionDigits: 2 })}{" "}
-                  {offer.currency === "EUR" ? "€" : offer.currency}
-                </p>
-              )}
-              <p className="mt-3 font-semibold text-espresso">
-                {cancellationRule[locale]}
-              </p>
-              <p className="mt-3 text-sm text-espresso/75">{labels.paymentNote}</p>
-              <div className="mt-5 space-y-3 border-t border-espresso/15 pt-4 text-sm">
-                <p className="break-all font-medium">{form.email.trim()}</p>
-                <p className="text-espresso/75">{currentChallenge ? verificationLabels.sent : verificationLabels.prompt}</p>
-                {currentChallenge?.previewCode && (
-                  <p className="font-medium">{verificationLabels.demo} · {currentChallenge.previewCode}</p>
-                )}
-                {currentChallenge && (
-                  <label className="block">
-                    <span className="mb-1 block">{verificationLabels.field}</span>
-                    <input
-                      className="w-full border border-espresso/20 px-3 py-2 tracking-widest"
-                      value={emailCode}
-                      onChange={(event) => setEmailCode(event.target.value.replace(/\D/g, "").slice(0, 6))}
-                      inputMode="numeric"
-                      autoComplete="one-time-code"
-                      pattern="[0-9]{6}"
-                      maxLength={6}
-                    />
-                  </label>
-                )}
-                <button
-                  type="button"
-                  onClick={() => void requestEmailCode()}
-                  disabled={codeSending || sending}
-                  className="border border-espresso/25 px-4 py-2 hover:bg-linen disabled:opacity-60"
-                >
-                  {codeSending ? verificationLabels.sending : currentChallenge ? verificationLabels.resend : verificationLabels.send}
-                </button>
-                {verificationError && <p role="alert" className="text-red-800">{verificationError}</p>}
-                <label className="flex items-start gap-2">
-                  <input
-                    type="checkbox"
-                    className="mt-1 accent-espresso"
-                    checked={acceptedTerms}
-                    onChange={(event) => setAcceptedTerms(event.target.checked)}
-                  />
-                  <span>
-                    {verificationLabels.accept}{" "}
-                    <Link className="underline underline-offset-4" href={`/${locale}/${localizedRoutes.terms[locale]}`} target="_blank" rel="noopener">
-                      {verificationLabels.readTerms}
-                    </Link>
+        {bookingReady ? (
+          <>
+            <input type="text" name="companyWebsite" autoComplete="off" tabIndex={-1} hidden />
+            <p className="mb-6 text-[0.65rem] font-medium uppercase tracking-[0.3em] text-cafe">
+              {labels.detailsTitle}
+            </p>
+            <div className="grid gap-5">
+              <label>
+                <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-cafe">
+                  {labels.fullName}
+                </span>
+                <input
+                  className="w-full border border-espresso/15 px-4 py-3 outline-none focus:border-gold"
+                  required
+                  autoComplete="name"
+                  maxLength={120}
+                  value={form.fullName}
+                  onChange={(event) =>
+                    setForm((prev) => ({ ...prev, fullName: event.target.value }))
+                  }
+                />
+              </label>
+              <div className="grid gap-5 md:grid-cols-2">
+                <label>
+                  <span className="mb-2 flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-cafe">
+                    <Mail className="h-3 w-3" />
+                    {labels.email}
                   </span>
+                  <input
+                    className="w-full border border-espresso/15 px-4 py-3 outline-none focus:border-gold"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    maxLength={254}
+                    value={form.email}
+                    onChange={(event) => {
+                      setChallenge(null);
+                      setEmailCode("");
+                      setSlotConflict(null);
+                      setForm((prev) => ({ ...prev, email: event.target.value }));
+                    }}
+                  />
+                </label>
+                <label>
+                  <span className="mb-2 flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-cafe">
+                    <Phone className="h-3 w-3" />
+                    {labels.phone}
+                  </span>
+                  <input
+                    className="w-full border border-espresso/15 px-4 py-3 outline-none focus:border-gold"
+                    required
+                    type="tel"
+                    autoComplete="tel"
+                    minLength={5}
+                    maxLength={40}
+                    value={form.phone}
+                    onChange={(event) =>
+                      setForm((prev) => ({ ...prev, phone: event.target.value }))
+                    }
+                  />
                 </label>
               </div>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <button
-                  type="button"
-                  className="flex-1 border border-espresso/20 px-5 py-3 text-xs uppercase tracking-[0.2em]"
-                  onClick={() => setConfirmOpen(false)}
+              <label>
+                <span className="mb-2 flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-cafe">
+                  <Users className="h-3 w-3" />
+                  {labels.partySize}
+                </span>
+                <input
+                  className="w-full border border-espresso/15 px-4 py-3 outline-none focus:border-gold"
+                  min="1"
+                  max="20"
+                  required
+                  type="number"
+                  value={form.partySize}
+                  onChange={(event) =>
+                    setForm((prev) => ({ ...prev, partySize: event.target.value }))
+                  }
+                />
+              </label>
+              <label>
+                <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-cafe">
+                  {labels.offer}
+                </span>
+                <select
+                  className="w-full border border-espresso/15 px-4 py-3 outline-none focus:border-gold"
+                  required
+                  value={form.offerId}
+                  onChange={(event) =>
+                    setForm((prev) => ({
+                      ...prev,
+                      offerId: event.target.value,
+                    }))
+                  }
                 >
-                  {labels.confirmBack}
-                </button>
-                <button
-                  type="submit"
-                  disabled={sending || codeSending || !currentChallenge || emailCode.length !== 6 || !acceptedTerms}
-                  className="flex-1 bg-espresso px-5 py-3 text-xs uppercase tracking-[0.2em] text-white disabled:opacity-60"
-                >
-                  {sending ? labels.sending : labels.confirmOk}
-                </button>
+                  {offer ? (
+                    <option value={offer.id}>
+                      {formatPublishedOfferLabel(offer, locale)}
+                    </option>
+                  ) : null}
+                </select>
+              </label>
+              <label>
+                <span className="mb-2 block text-xs uppercase tracking-[0.18em] text-cafe">
+                  {labels.allergies}{" "}
+                  <span className="text-espresso/40">({labels.optional})</span>
+                </span>
+                <textarea
+                  className="min-h-28 w-full border border-espresso/15 px-4 py-3 outline-none focus:border-gold"
+                  maxLength={1000}
+                  value={form.allergies}
+                  onChange={(event) =>
+                    setForm((prev) => ({ ...prev, allergies: event.target.value }))
+                  }
+                />
+              </label>
+              {form.allergies.trim() && (
+                <label className="flex items-start gap-2 text-sm text-espresso/80">
+                  <input
+                    type="checkbox"
+                    required
+                    className="mt-1 accent-espresso"
+                    checked={form.allergyConsent}
+                    onChange={(event) => setForm((prev) => ({ ...prev, allergyConsent: event.target.checked }))}
+                  />
+                  <span>{allergyConsent[locale]}</span>
+                </label>
+              )}
+              <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                <Link className="underline underline-offset-4" href={`/${locale}/${localizedRoutes.privacy[locale]}`}>
+                  {legalContent[locale].privacy.title}
+                </Link>
+                <Link className="underline underline-offset-4" href={`/${locale}/${localizedRoutes.terms[locale]}`}>
+                  {bookingTermsLinkLabel[locale]}
+                </Link>
               </div>
             </div>
+
+            {message ? (
+              <div
+                className={`mt-6 flex items-start gap-3 border p-4 text-sm ${message.kind === "success" ? "border-emerald-600/20 bg-emerald-50 text-emerald-900" : "border-red-600/20 bg-red-50 text-red-900"}`}
+              >
+                {message.kind === "success" ? (
+                  <CheckCircle2 className="mt-0.5 h-4 w-4" />
+                ) : null}
+                <span>{message.text}</span>
+              </div>
+            ) : null}
+            {slotConflict ? (
+              <div className="mt-6 border border-gold/35 bg-gold/10 p-5 text-sm text-espresso">
+                <h3 className="font-serif text-2xl">{labels.slotFullTitle}</h3>
+                <p className="mt-2 text-espresso/75">{labels.slotFullBody}</p>
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {slotConflict.alternateTime ? (
+                    <button
+                      type="button"
+                      disabled={sending}
+                      className="bg-espresso px-4 py-3 text-xs uppercase tracking-[0.2em] text-white disabled:opacity-60"
+                      onClick={() => void sendReservation("alternate")}
+                    >
+                      {labels.chooseAlternate(slotConflict.alternateTime)}
+                    </button>
+                  ) : (
+                    <div className="border border-espresso/10 px-4 py-3 text-espresso/60">
+                      {labels.noAlternate}
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    disabled={sending}
+                    className="border border-espresso/20 px-4 py-3 text-xs uppercase tracking-[0.2em] disabled:opacity-60"
+                    onClick={() => void sendReservation("waitlist")}
+                  >
+                    {labels.chooseWaitlist}
+                  </button>
+                </div>
+              </div>
+            ) : null}
+
+            <button
+              type="submit"
+              disabled={sending}
+              className="mt-8 inline-flex w-full items-center justify-center bg-espresso px-8 py-4 text-xs font-medium uppercase tracking-[0.25em] text-white transition hover:bg-gold disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {sending ? labels.sending : labels.submit}
+            </button>
+            {confirmOpen ? (
+              <div className="fixed inset-0 z-50 flex items-center justify-center bg-espresso/70 p-4">
+                <div className="max-h-[90svh] max-w-lg overflow-y-auto bg-white p-5 text-espresso shadow-2xl sm:p-8">
+                  <h3 className="font-serif text-3xl">{labels.confirmTitle}</h3>
+                  <p className="mt-4 text-espresso/75">{labels.confirmBody}</p>
+                  {offer && (
+                    <p className="mt-3 text-sm text-espresso/75">
+                      {formatDate(form.date, locale)} · {form.time} · {form.partySize} {labels.people}<br />
+                      {labels.bookingTotal}{": "}
+                      {(offer.pricePerPerson * Number(form.partySize)).toLocaleString(locale, { maximumFractionDigits: 2 })}{" "}
+                      {offer.currency === "EUR" ? "€" : offer.currency}
+                    </p>
+                  )}
+                  <p className="mt-3 font-semibold text-espresso">
+                    {cancellationRule[locale]}
+                  </p>
+                  <p className="mt-3 text-sm text-espresso/75">{labels.paymentNote}</p>
+                  <div className="mt-5 space-y-3 border-t border-espresso/15 pt-4 text-sm">
+                    <p className="break-all font-medium">{form.email.trim()}</p>
+                    <p className="text-espresso/75">{currentChallenge ? verificationLabels.sent : verificationLabels.prompt}</p>
+                    {currentChallenge?.previewCode && (
+                      <p className="font-medium">{verificationLabels.demo} · {currentChallenge.previewCode}</p>
+                    )}
+                    {currentChallenge && (
+                      <label className="block">
+                        <span className="mb-1 block">{verificationLabels.field}</span>
+                        <input
+                          className="w-full border border-espresso/20 px-3 py-2 tracking-widest"
+                          value={emailCode}
+                          onChange={(event) => setEmailCode(event.target.value.replace(/\D/g, "").slice(0, 6))}
+                          inputMode="numeric"
+                          autoComplete="one-time-code"
+                          pattern="[0-9]{6}"
+                          maxLength={6}
+                        />
+                      </label>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => void requestEmailCode()}
+                      disabled={codeSending || sending}
+                      className="border border-espresso/25 px-4 py-2 hover:bg-linen disabled:opacity-60"
+                    >
+                      {codeSending ? verificationLabels.sending : currentChallenge ? verificationLabels.resend : verificationLabels.send}
+                    </button>
+                    {verificationError && <p role="alert" className="text-red-800">{verificationError}</p>}
+                    <label className="flex items-start gap-2">
+                      <input
+                        type="checkbox"
+                        className="mt-1 accent-espresso"
+                        checked={acceptedTerms}
+                        onChange={(event) => setAcceptedTerms(event.target.checked)}
+                      />
+                      <span>
+                        {verificationLabels.accept}{" "}
+                        <Link className="underline underline-offset-4" href={`/${locale}/${localizedRoutes.terms[locale]}`} target="_blank" rel="noopener">
+                          {verificationLabels.readTerms}
+                        </Link>
+                      </span>
+                    </label>
+                  </div>
+                  <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                    <button
+                      type="button"
+                      className="flex-1 border border-espresso/20 px-5 py-3 text-xs uppercase tracking-[0.2em]"
+                      onClick={() => setConfirmOpen(false)}
+                    >
+                      {labels.confirmBack}
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={sending || codeSending || !currentChallenge || emailCode.length !== 6 || !acceptedTerms}
+                      className="flex-1 bg-espresso px-5 py-3 text-xs uppercase tracking-[0.2em] text-white disabled:opacity-60"
+                    >
+                      {sending ? labels.sending : labels.confirmOk}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ) : null}
+          </>
+        ) : (
+          <div className="text-espresso/70" role="status">
+            {loading ? (
+              <Loader2 className="mb-4 h-5 w-5 animate-spin text-gold" aria-hidden="true" />
+            ) : (
+              <CalendarDays className="mb-4 h-5 w-5 text-gold" aria-hidden="true" />
+            )}
+            {loading ? labels.loading : datesError ? labels.serviceUnavailable : labels.noDates}
           </div>
-        ) : null}
+        )}
       </div>
     </form>
   );
