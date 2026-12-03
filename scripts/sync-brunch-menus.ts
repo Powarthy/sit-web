@@ -30,10 +30,10 @@ async function verify(previous: PublishedBrunchMenu[]) {
   await Promise.all(brunchLocales.map(async (locale) => {
     const path = `/${locale}/${locale === "fi" ? "brunssi" : "brunch"}`;
     const html = await (await get(new URL(path, site))).text();
-    const served = [...html.matchAll(/<details\b[^>]*\bdata-brunch-menu-date="(\d{4}-\d{2}-\d{2})"[^>]*>(.*?)<\/details>/gs)];
+    const served = [...html.matchAll(/<(article|details)\b[^>]*\bdata-brunch-menu-date="(\d{4}-\d{2}-\d{2})"[^>]*>(.*?)<\/\1>/gs)];
     const correct = served.length === expected.length && expected.every((menu, index) =>
-      served[index][1] === menu.date && menu.items[locale].every(({ id, name }) =>
-        served[index][2].includes(`data-brunch-item-id="${htmlEscape(id)}">${htmlEscape(name)}`),
+      served[index][2] === menu.date && menu.items[locale].every(({ id, name }) =>
+        served[index][3].includes(`data-brunch-item-id="${htmlEscape(id)}">${htmlEscape(name)}`),
       ),
     );
     if (!correct) throw new Error(`Unexpected deployed menu at ${path}`);
