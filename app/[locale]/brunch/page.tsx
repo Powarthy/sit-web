@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import BrunchReservationForm from "../../../components/BrunchReservationForm";
-import PublishedBrunchMenus from "../../../components/PublishedBrunchMenus";
+import publishedMenus from "../../../data/published-brunch-menus.json";
+import { visibleBrunchMenus, type PublishedBrunchMenu } from "../../../lib/published-brunch-menus";
 import PageIntro from "../../../components/PageIntro";
 import {
   Locale,
@@ -45,16 +46,17 @@ export async function generateMetadata(
 export default async function BrunchPage(props: { params: Promise<{ locale: Locale }> }) {
   const params = await props.params;
   const content = getLocaleContent(params.locale);
+  const menus = visibleBrunchMenus(publishedMenus as PublishedBrunchMenu[]).map(({ date, items }) => ({
+    date,
+    items: items[params.locale],
+  }));
 
   return (
     <div className="bg-linen pb-24">
       <PageIntro title={content.brunchPage.title} description={content.brunchPage.intro} />
 
       <section className="container space-y-10">
-        <BrunchReservationForm
-          locale={params.locale}
-          menu={<PublishedBrunchMenus locale={params.locale} />}
-        />
+        <BrunchReservationForm locale={params.locale} menus={menus} />
 
         <div className="grid gap-px bg-espresso/10 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="bg-white p-8 md:p-12">
