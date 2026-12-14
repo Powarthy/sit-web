@@ -1,221 +1,625 @@
 [
   {
-    "date": "2026-12-13",
-    "startsAt": "2026-12-13T08:45:00.000Z",
-    "endsAt": "2026-12-13T12:30:00.000Z",
+    "date": "2027-01-10",
+    "startsAt": "2027-01-10T08:45:00.000Z",
+    "endsAt": "2027-01-10T12:30:00.000Z",
     "items": {
       "fr": [
         {
-          "id": "8a2ad870-4718-4b6a-b04a-70f8052b9e65",
+          "id": "f1727c68-f547-45b7-bb63-822dbe8ccc4e",
+          "category": "drinks",
+          "name": "Thé chaud à la menthe maison",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "52d0361e-02c9-4a45-9bda-19ba6c9be584",
           "category": "drinks",
           "name": "Americano",
           "description": "",
           "locale": "fr"
         },
         {
-          "id": "5210574d-cbff-422a-9d95-4990a9185935",
-          "category": "drinks",
-          "name": "Cappuccino",
-          "description": "",
-          "locale": "fr"
-        },
-        {
-          "id": "6f1c77c6-f468-4c71-abfd-ea4b23810311",
-          "category": "drinks",
-          "name": "Glögi à la française",
-          "description": "",
-          "locale": "fr"
-        },
-        {
-          "id": "48fcba49-93de-4950-afa2-96fdfc07ba87",
+          "id": "31a121a3-21a9-4ca4-94b9-94cd939487e5",
           "category": "drinks",
           "name": "Jus vitaminé",
           "description": "",
           "locale": "fr"
         },
         {
-          "id": "bf9187c3-cced-43cc-b24c-295012210733",
-          "category": "savory",
-          "name": "Charcuteries et fromages",
+          "id": "9c146567-c288-40c5-bdab-815c6c52418e",
+          "category": "drinks",
+          "name": "Cappuccino",
           "description": "",
           "locale": "fr"
         },
         {
-          "id": "ab42bced-3344-47c2-aa08-c310d62fb620",
+          "id": "04b73d8f-0043-41ce-9521-a985e85c7aad",
           "category": "savory",
-          "name": "Brioche française au porc longuement mijoté",
+          "name": "Salade verte",
           "description": "",
           "locale": "fr"
         },
         {
-          "id": "d833b3a5-42bf-4ec6-b4ff-7a5cc13a00c5",
+          "id": "e3617f43-0b0f-4e27-b20c-c097cca3ecf6",
           "category": "savory",
-          "name": "Salade de pommes et noix au fromage Gran Kuusamo",
+          "name": "Mont d’Or et ses accompagnements",
           "description": "",
           "locale": "fr"
         },
         {
-          "id": "8b8bd49b-8596-47be-a4d3-807baa31abfb",
+          "id": "ce2fc712-c0b9-414f-9786-cf4fdc1a1100",
           "category": "sweet",
           "name": "Croissant",
           "description": "",
           "locale": "fr"
         },
         {
-          "id": "80974133-3d5d-4f7a-b7e1-c2e9b389e262",
+          "id": "1dc6ca3b-3711-42e6-b0ff-94c519fe52c5",
           "category": "sweet",
-          "name": "Yaourt aux pousses d’épicéa de Pitkäsen Maalaisjuustola et granola maison",
+          "name": "Bol aux pousses d’épicéa de Pitkäsen Maalaisjuustola",
           "description": "",
           "locale": "fr"
         },
         {
-          "id": "8d76db83-1c64-4fa1-9895-4dd8cf5a9b96",
+          "id": "73d1441e-903d-4a6b-ba05-9dae67e77b9d",
           "category": "sweet",
-          "name": "Opéra",
+          "name": "Galette des rois",
           "description": "",
           "locale": "fr"
         }
       ],
       "en": [
         {
-          "id": "8a2ad870-4718-4b6a-b04a-70f8052b9e65",
+          "id": "f1727c68-f547-45b7-bb63-822dbe8ccc4e",
+          "category": "drinks",
+          "name": "House hot mint tea",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "52d0361e-02c9-4a45-9bda-19ba6c9be584",
           "category": "drinks",
           "name": "Americano",
           "description": "",
           "locale": "en"
         },
         {
-          "id": "5210574d-cbff-422a-9d95-4990a9185935",
-          "category": "drinks",
-          "name": "Cappuccino",
-          "description": "",
-          "locale": "en"
-        },
-        {
-          "id": "6f1c77c6-f468-4c71-abfd-ea4b23810311",
-          "category": "drinks",
-          "name": "French-style glögi",
-          "description": "",
-          "locale": "en"
-        },
-        {
-          "id": "48fcba49-93de-4950-afa2-96fdfc07ba87",
+          "id": "31a121a3-21a9-4ca4-94b9-94cd939487e5",
           "category": "drinks",
           "name": "Vitamin juice",
           "description": "",
           "locale": "en"
         },
         {
-          "id": "bf9187c3-cced-43cc-b24c-295012210733",
-          "category": "savory",
-          "name": "Cold cuts and cheeses",
+          "id": "9c146567-c288-40c5-bdab-815c6c52418e",
+          "category": "drinks",
+          "name": "Cappuccino",
           "description": "",
           "locale": "en"
         },
         {
-          "id": "ab42bced-3344-47c2-aa08-c310d62fb620",
+          "id": "04b73d8f-0043-41ce-9521-a985e85c7aad",
           "category": "savory",
-          "name": "French brioche with slow-cooked pork",
+          "name": "Green salad",
           "description": "",
           "locale": "en"
         },
         {
-          "id": "d833b3a5-42bf-4ec6-b4ff-7a5cc13a00c5",
+          "id": "e3617f43-0b0f-4e27-b20c-c097cca3ecf6",
           "category": "savory",
-          "name": "Apple and walnut salad with Gran Kuusamo cheese",
+          "name": "Mont d’Or cheese with accompaniments",
           "description": "",
           "locale": "en"
         },
         {
-          "id": "8b8bd49b-8596-47be-a4d3-807baa31abfb",
+          "id": "ce2fc712-c0b9-414f-9786-cf4fdc1a1100",
           "category": "sweet",
           "name": "Croissant",
           "description": "",
           "locale": "en"
         },
         {
-          "id": "80974133-3d5d-4f7a-b7e1-c2e9b389e262",
+          "id": "1dc6ca3b-3711-42e6-b0ff-94c519fe52c5",
           "category": "sweet",
-          "name": "Pitkäsen Maalaisjuustola spruce tip yoghurt with homemade granola",
+          "name": "Spruce shoot bowl from Pitkäsen Maalaisjuustola",
           "description": "",
           "locale": "en"
         },
         {
-          "id": "8d76db83-1c64-4fa1-9895-4dd8cf5a9b96",
+          "id": "73d1441e-903d-4a6b-ba05-9dae67e77b9d",
           "category": "sweet",
-          "name": "Opera",
+          "name": "French king cake (galette des rois)",
           "description": "",
           "locale": "en"
         }
       ],
       "fi": [
         {
-          "id": "8a2ad870-4718-4b6a-b04a-70f8052b9e65",
+          "id": "f1727c68-f547-45b7-bb63-822dbe8ccc4e",
+          "category": "drinks",
+          "name": "Talon kuuma minttutee",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "52d0361e-02c9-4a45-9bda-19ba6c9be584",
           "category": "drinks",
           "name": "Americano",
           "description": "",
           "locale": "fi"
         },
         {
-          "id": "5210574d-cbff-422a-9d95-4990a9185935",
-          "category": "drinks",
-          "name": "Cappuccino",
-          "description": "",
-          "locale": "fi"
-        },
-        {
-          "id": "6f1c77c6-f468-4c71-abfd-ea4b23810311",
-          "category": "drinks",
-          "name": "Glögi ranskalaisittain",
-          "description": "",
-          "locale": "fi"
-        },
-        {
-          "id": "48fcba49-93de-4950-afa2-96fdfc07ba87",
+          "id": "31a121a3-21a9-4ca4-94b9-94cd939487e5",
           "category": "drinks",
           "name": "Vitamiinimehu",
           "description": "",
           "locale": "fi"
         },
         {
-          "id": "bf9187c3-cced-43cc-b24c-295012210733",
-          "category": "savory",
-          "name": "Leikkeleet ja juustot",
+          "id": "9c146567-c288-40c5-bdab-815c6c52418e",
+          "category": "drinks",
+          "name": "Cappuccino",
           "description": "",
           "locale": "fi"
         },
         {
-          "id": "ab42bced-3344-47c2-aa08-c310d62fb620",
+          "id": "04b73d8f-0043-41ce-9521-a985e85c7aad",
           "category": "savory",
-          "name": "Ranskalainen briossi ylikypsällä porsaalla höystettynä",
+          "name": "Vihersalaatti",
           "description": "",
           "locale": "fi"
         },
         {
-          "id": "d833b3a5-42bf-4ec6-b4ff-7a5cc13a00c5",
+          "id": "e3617f43-0b0f-4e27-b20c-c097cca3ecf6",
           "category": "savory",
-          "name": "Omena-saksanpähkinäsalaatti Gran Kuusamo-juustolla höystettynä",
+          "name": "Mont d’Or -juustoa lisukkeineen",
           "description": "",
           "locale": "fi"
         },
         {
-          "id": "8b8bd49b-8596-47be-a4d3-807baa31abfb",
+          "id": "ce2fc712-c0b9-414f-9786-cf4fdc1a1100",
           "category": "sweet",
           "name": "Croissant",
           "description": "",
           "locale": "fi"
         },
         {
-          "id": "80974133-3d5d-4f7a-b7e1-c2e9b389e262",
+          "id": "1dc6ca3b-3711-42e6-b0ff-94c519fe52c5",
           "category": "sweet",
-          "name": "Pitkäsen Maalaisjuustolan kuusenkerkkäjogurttia ja talon granolaa",
+          "name": "Pitkäsen Maalaisjuustolan kuusenkerkkäbowl",
           "description": "",
           "locale": "fi"
         },
         {
-          "id": "8d76db83-1c64-4fa1-9895-4dd8cf5a9b96",
+          "id": "73d1441e-903d-4a6b-ba05-9dae67e77b9d",
           "category": "sweet",
-          "name": "Ooppera",
+          "name": "Kuninkaiden kakku (galette des rois)",
+          "description": "",
+          "locale": "fi"
+        }
+      ]
+    }
+  },
+  {
+    "date": "2027-02-14",
+    "startsAt": "2027-02-14T08:45:00.000Z",
+    "endsAt": "2027-02-14T12:30:00.000Z",
+    "items": {
+      "fr": [
+        {
+          "id": "d51ab8d5-cdd0-45d8-aeeb-886025f225ad",
+          "category": "drinks",
+          "name": "Thé chaud à la menthe maison",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "6bb0dfbc-2179-4c24-ac1f-eea30f133400",
+          "category": "drinks",
+          "name": "Americano",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "32f7c930-6f64-4670-8d6c-d291e3573d28",
+          "category": "drinks",
+          "name": "Jus vitaminé",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "eb406104-ccdf-4dea-bd01-3ed98bc83d9e",
+          "category": "drinks",
+          "name": "Cappuccino",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "35e0bab2-808c-46eb-9ce6-2649e245d703",
+          "category": "savory",
+          "name": "Salade de poires et noix, vinaigrette à la framboise",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "38a49166-7f16-4e31-a6ec-184e7adbc28d",
+          "category": "savory",
+          "name": "Velouté de panais et pomme",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "aa308128-9a69-427f-93b1-7519dc563c97",
+          "category": "savory",
+          "name": "Pain finlandais de l’archipel au brie et à la confiture de figues",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "26cc8659-d83f-4ba3-ab6b-5a5d72e18811",
+          "category": "sweet",
+          "name": "Croissant",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "9bb8fd55-22dc-4b76-aa06-ee5c97dc1ab0",
+          "category": "sweet",
+          "name": "Bol aux pousses d’épicéa de Pitkäsen Maalaisjuustola",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "b76d4621-55d9-447d-969c-37cb79f5db6b",
+          "category": "sweet",
+          "name": "Tartelette à la framboise",
+          "description": "",
+          "locale": "fr"
+        }
+      ],
+      "en": [
+        {
+          "id": "d51ab8d5-cdd0-45d8-aeeb-886025f225ad",
+          "category": "drinks",
+          "name": "House hot mint tea",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "6bb0dfbc-2179-4c24-ac1f-eea30f133400",
+          "category": "drinks",
+          "name": "Americano",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "32f7c930-6f64-4670-8d6c-d291e3573d28",
+          "category": "drinks",
+          "name": "Vitamin juice",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "eb406104-ccdf-4dea-bd01-3ed98bc83d9e",
+          "category": "drinks",
+          "name": "Cappuccino",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "35e0bab2-808c-46eb-9ce6-2649e245d703",
+          "category": "savory",
+          "name": "Pear and walnut salad with raspberry vinaigrette",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "38a49166-7f16-4e31-a6ec-184e7adbc28d",
+          "category": "savory",
+          "name": "Parsnip and apple velouté",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "aa308128-9a69-427f-93b1-7519dc563c97",
+          "category": "savory",
+          "name": "Finnish archipelago bread with Brie and fig jam",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "26cc8659-d83f-4ba3-ab6b-5a5d72e18811",
+          "category": "sweet",
+          "name": "Croissant",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "9bb8fd55-22dc-4b76-aa06-ee5c97dc1ab0",
+          "category": "sweet",
+          "name": "Spruce shoot bowl from Pitkäsen Maalaisjuustola",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "b76d4621-55d9-447d-969c-37cb79f5db6b",
+          "category": "sweet",
+          "name": "Raspberry tartlet",
+          "description": "",
+          "locale": "en"
+        }
+      ],
+      "fi": [
+        {
+          "id": "d51ab8d5-cdd0-45d8-aeeb-886025f225ad",
+          "category": "drinks",
+          "name": "Talon kuuma minttutee",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "6bb0dfbc-2179-4c24-ac1f-eea30f133400",
+          "category": "drinks",
+          "name": "Americano",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "32f7c930-6f64-4670-8d6c-d291e3573d28",
+          "category": "drinks",
+          "name": "Vitamiinimehu",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "eb406104-ccdf-4dea-bd01-3ed98bc83d9e",
+          "category": "drinks",
+          "name": "Cappuccino",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "35e0bab2-808c-46eb-9ce6-2649e245d703",
+          "category": "savory",
+          "name": "Päärynä-saksanpähkinäsalaatti ja vadelmavinegretti",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "38a49166-7f16-4e31-a6ec-184e7adbc28d",
+          "category": "savory",
+          "name": "Palsternakka-omenavelouté",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "aa308128-9a69-427f-93b1-7519dc563c97",
+          "category": "savory",
+          "name": "Ranskalainen saaristolaisleipä, briejuustoa ja viikunahilloa",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "26cc8659-d83f-4ba3-ab6b-5a5d72e18811",
+          "category": "sweet",
+          "name": "Croissant",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "9bb8fd55-22dc-4b76-aa06-ee5c97dc1ab0",
+          "category": "sweet",
+          "name": "Pitkäsen Maalaisjuustolan kuusenkerkkäbowl",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "b76d4621-55d9-447d-969c-37cb79f5db6b",
+          "category": "sweet",
+          "name": "Vadelmatartaletti",
+          "description": "",
+          "locale": "fi"
+        }
+      ]
+    }
+  },
+  {
+    "date": "2027-03-14",
+    "startsAt": "2027-03-14T08:45:00.000Z",
+    "endsAt": "2027-03-14T12:30:00.000Z",
+    "items": {
+      "fr": [
+        {
+          "id": "47c31fe4-13ed-4648-aed6-13f5e95ed3d2",
+          "category": "drinks",
+          "name": "Thé chaud à la menthe maison",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "fd75424c-d3e4-4358-8ec7-e7c618f5555e",
+          "category": "drinks",
+          "name": "Americano",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "003580a8-2ca2-4489-a507-300725db252b",
+          "category": "drinks",
+          "name": "Jus vitaminé",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "72aeb8c5-437a-4439-a379-af19be668eb4",
+          "category": "drinks",
+          "name": "Cappuccino",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "83973c82-d1b7-40f3-b443-4414bce0f339",
+          "category": "savory",
+          "name": "Brioche au saumon fumé à froid",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "b3776bd3-e45d-4033-82b0-8acf484e5684",
+          "category": "savory",
+          "name": "Fromages français",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "c65ab7c2-302e-48ac-832f-e603412471f5",
+          "category": "savory",
+          "name": "Velouté de printemps, feta fouettée et focaccia maison",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "8b93ba05-7ec9-4cc1-b268-c3a95855d663",
+          "category": "sweet",
+          "name": "Bol aux pousses d’épicéa de Pitkäsen Maalaisjuustola",
+          "description": "",
+          "locale": "fr"
+        },
+        {
+          "id": "b5827384-d3c0-4adb-9469-fcf71b61bc83",
+          "category": "sweet",
+          "name": "Croissant",
+          "description": "",
+          "locale": "fr"
+        }
+      ],
+      "en": [
+        {
+          "id": "47c31fe4-13ed-4648-aed6-13f5e95ed3d2",
+          "category": "drinks",
+          "name": "House hot mint tea",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "fd75424c-d3e4-4358-8ec7-e7c618f5555e",
+          "category": "drinks",
+          "name": "Americano",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "003580a8-2ca2-4489-a507-300725db252b",
+          "category": "drinks",
+          "name": "Vitamin juice",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "72aeb8c5-437a-4439-a379-af19be668eb4",
+          "category": "drinks",
+          "name": "Cappuccino",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "83973c82-d1b7-40f3-b443-4414bce0f339",
+          "category": "savory",
+          "name": "Brioche with cold-smoked salmon",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "b3776bd3-e45d-4033-82b0-8acf484e5684",
+          "category": "savory",
+          "name": "French cheeses",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "c65ab7c2-302e-48ac-832f-e603412471f5",
+          "category": "savory",
+          "name": "Spring velouté, whipped feta and house focaccia",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "8b93ba05-7ec9-4cc1-b268-c3a95855d663",
+          "category": "sweet",
+          "name": "Spruce shoot bowl from Pitkäsen Maalaisjuustola",
+          "description": "",
+          "locale": "en"
+        },
+        {
+          "id": "b5827384-d3c0-4adb-9469-fcf71b61bc83",
+          "category": "sweet",
+          "name": "Croissant",
+          "description": "",
+          "locale": "en"
+        }
+      ],
+      "fi": [
+        {
+          "id": "47c31fe4-13ed-4648-aed6-13f5e95ed3d2",
+          "category": "drinks",
+          "name": "Talon kuuma minttutee",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "fd75424c-d3e4-4358-8ec7-e7c618f5555e",
+          "category": "drinks",
+          "name": "Americano",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "003580a8-2ca2-4489-a507-300725db252b",
+          "category": "drinks",
+          "name": "Vitamiinimehu",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "72aeb8c5-437a-4439-a379-af19be668eb4",
+          "category": "drinks",
+          "name": "Cappuccino",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "83973c82-d1b7-40f3-b443-4414bce0f339",
+          "category": "savory",
+          "name": "Kylmäsavulohibriossi",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "b3776bd3-e45d-4033-82b0-8acf484e5684",
+          "category": "savory",
+          "name": "Ranskalaiset juustot",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "c65ab7c2-302e-48ac-832f-e603412471f5",
+          "category": "savory",
+          "name": "Kevätvelouté, vatkattua fetaa ja talon focacciaa",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "8b93ba05-7ec9-4cc1-b268-c3a95855d663",
+          "category": "sweet",
+          "name": "Pitkäsen Maalaisjuustolan kuusenkerkkäbowl",
+          "description": "",
+          "locale": "fi"
+        },
+        {
+          "id": "b5827384-d3c0-4adb-9469-fcf71b61bc83",
+          "category": "sweet",
+          "name": "Croissant",
           "description": "",
           "locale": "fi"
         }
