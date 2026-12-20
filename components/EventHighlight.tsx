@@ -1,17 +1,14 @@
-import { Locale, seasonalByLocale, siteSettings } from "../data/site-content";
-
 export default function EventHighlight({
   title,
   subtitle,
   items,
-  locale = "fr"
+  featured
 }: {
   title: string;
   subtitle: string;
   items: { label: string; value: string; meta?: string }[];
-  locale?: Locale;
+  featured?: { title: string; description: string };
 }) {
-  const seasonal = seasonalByLocale[locale] ?? siteSettings.seasonal;
   
   return (
     <section className="py-8 md:py-12">
@@ -20,18 +17,18 @@ export default function EventHighlight({
           <p className="section-label mb-4">{title}</p>
           <h2 className="display-title">{subtitle}</h2>
         </div>
-        <div className="flex items-center gap-3">
+        {featured && <div className="flex items-center gap-3">
           <span className="w-12 h-px bg-gold/50" />
           <span className="uppercase tracking-[0.2em] text-[0.65rem] text-cafe font-medium">
-            {seasonal.title}
+            {featured.title}
           </span>
-        </div>
+        </div>}
       </div>
       
       <div className="border-t border-espresso/10">
-        {items.map((item, index) => (
+        {items.map((item) => (
           <div 
-            key={item.label} 
+            key={`${item.label}:${item.value}`}
             className="group flex flex-col md:flex-row md:items-center justify-between py-8 border-b border-espresso/10 transition-colors hover:bg-white/40 px-4 md:px-8 -mx-4 md:-mx-8"
           >
             <div className="w-full md:w-1/3 mb-2 md:mb-0">
@@ -53,15 +50,15 @@ export default function EventHighlight({
         ))}
       </div>
 
-      <div className="mt-16 flex flex-col md:flex-row gap-6 items-start md:items-center bg-espresso/5 p-8 md:p-10">
+      {featured && <div className="mt-16 flex flex-col md:flex-row gap-6 items-start md:items-center bg-espresso/5 p-8 md:p-10">
         <div className="w-12 h-12 rounded-full border border-gold/30 flex items-center justify-center shrink-0">
           <span className="w-1.5 h-1.5 bg-gold rounded-full" />
         </div>
         <p className="text-base md:text-lg text-espresso/80 font-light leading-relaxed">
-          <strong className="font-medium mr-2 uppercase text-xs tracking-widest">{seasonal.title} —</strong>
-          {seasonal.description}
+          <strong className="font-medium mr-2 uppercase text-xs tracking-widest">{featured.title} —</strong>
+          {featured.description}
         </p>
-      </div>
+      </div>}
     </section>
   );
 }

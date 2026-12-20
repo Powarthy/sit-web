@@ -1,6 +1,7 @@
 import { Locale, openingHoursByLocale, siteSettings } from "../data/site-content";
 import { planningApiUrl } from "./planning-api";
 import { readJson, writeJson } from "./storage";
+import type { PlanningHighlight } from "./planning-highlights";
 
 export type PublicHoursDay = {
   date: string;
@@ -17,6 +18,7 @@ export type PublicHoursDay = {
 export type PlanningHoursPayload = {
   generatedAt: string;
   days: PublicHoursDay[];
+  highlights?: PlanningHighlight[];
 };
 
 const STORAGE_KEY = "planning-hours";
@@ -86,7 +88,7 @@ type PlanningApiDay = {
   source?: string;
 };
 
-const getTodayDateKey = () =>
+export const getTodayDateKey = () =>
   new Intl.DateTimeFormat("sv-SE", {
     timeZone: "Europe/Helsinki",
     year: "numeric",
@@ -219,7 +221,7 @@ export const writePlanningHours = async (payload: PlanningHoursPayload) => {
 export const writeToqueHubHours = (payload: PlanningHoursPayload) =>
   writeJson(TOQUEHUB_STORAGE_KEY, payload);
 
-const readCurrentToqueHubHours = async (today: string) => {
+export const readCurrentToqueHubHours = async (today = getTodayDateKey()) => {
   if (!process.env.TOQUEHUB_HOURS_SYNC_TOKEN || process.env.TOQUEHUB_HOURS_ENABLED === "false") {
     return null;
   }

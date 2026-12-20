@@ -30,11 +30,6 @@ export const siteSettings = {
     price: "45 € / personne",
     reservationNote: "Réservation obligatoire. Deux services : 10:45 et 13:00."
   },
-  seasonal: {
-    title: "Printemps gourmand",
-    description: "Collection de pâtisseries aux agrumes nordiques et vanille de Madagascar.",
-    cta: "Découvrir en boutique"
-  }
 };
 
 export const openingHoursByLocale: Record<Locale, { day: string; hours: string }[]> = {
@@ -67,21 +62,6 @@ export const locationByLocale: Record<Locale, string> = {
   fr: "Kuusamo, Finlande",
   en: "Kuusamo, Finland",
   fi: "Kuusamo, Suomi"
-};
-
-export const seasonalByLocale: Record<Locale, { title: string; description: string }> = {
-  fr: {
-    title: "L'été gourmand",
-    description: "Collection de pâtisseries aux fruits rouges et vanille de Madagascar."
-  },
-  en: {
-    title: "Summer collection",
-    description: "Seasonal pastries with red berries and Madagascar vanilla."
-  },
-  fi: {
-    title: "Kesäkauden kokoelma",
-    description: "Kausileivonnaisissa makuina raikkaita marjoja ja pehmeää vaniljaa."
-  }
 };
 
 export const localizedRoutes = {

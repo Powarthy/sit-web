@@ -4,6 +4,7 @@ import EventHighlight from "../../components/EventHighlight";
 import FadeIn from "../../components/FadeIn";
 import SignatureSlider from "../../components/SignatureSlider";
 import { TrackedLink } from "../../components/TrackedLink";
+import { getTodayDateKey } from "../../lib/planning-hours";
 import {
   getHighlightPrimaryType,
   getLocalizedHighlightShortText,
@@ -102,9 +103,7 @@ export default async function HomePage(props: { params: Promise<{ locale: Locale
     getUpcomingBrunch()
   ]);
   const highlights = brunchHighlight ? [brunchHighlight, ...weeklyHighlights.slice(0, 3)] : weeklyHighlights.slice(0, 3);
-  const today = new Date();
-  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-  const windowEnd = new Date(todayStart.getTime() + 7 * 24 * 60 * 60 * 1000);
+  const today = getTodayDateKey();
   const dateLocale = params.locale === "fr" ? "fr-FR" : params.locale === "en" ? "en-GB" : "fi-FI";
   const formatHighlightDate = (dateId: string, includeWeekday = false) => {
     const date = new Date(`${dateId}T00:00:00`);
@@ -144,39 +143,14 @@ export default async function HomePage(props: { params: Promise<{ locale: Locale
     if (params.locale === "fi") return `Olemme suljettu ${start} – ${end}.`;
     return `Nous serons fermés du ${start} au ${end}.`;
   };
-  const isInCurrentWindow = (startDate: string, endDate: string) => {
-    const start = new Date(`${startDate}T00:00:00`);
-    const end = new Date(`${endDate}T00:00:00`);
-    return !Number.isNaN(start.getTime()) && !Number.isNaN(end.getTime()) && start <= windowEnd && end >= todayStart;
-  };
-  const brunchOpeningItem =
-    brunchHighlight && isInCurrentWindow(brunchHighlight.startDate, brunchHighlight.endDate)
-      ? {
-          label:
-            params.locale === "fr"
-              ? "Ouverture du café"
-              : params.locale === "en"
-                ? "Café opening"
-                : "Kahvilan aukiolo",
-          value:
-            params.locale === "fr"
-              ? "11:00 – 15:00 ce dimanche"
-              : params.locale === "en"
-                ? "Café open 11:00–15:00 this Sunday"
-                : "Kahvila avoinna tänä sunnuntaina klo 11:00–15:00"
-        }
-      : null;
-
-  const highlightItems = highlights.flatMap((highlight) => {
+  const highlightItems = highlights.map((highlight) => {
     const primaryType = getHighlightPrimaryType(highlight);
     const title = getLocalizedHighlightTitle(highlight, params.locale);
     const shortText = getLocalizedHighlightShortText(highlight, params.locale);
     const publicTitle =
       primaryType === "brunch"
         ? params.locale === "fr" ? "Brunch signature" : params.locale === "en" ? "Signature brunch" : "Signature-brunssi"
-        : primaryType === "happy_hour"
-          ? params.locale === "fr" ? "Happy hours le vendredi" : params.locale === "en" ? "Happy hours on Friday" : "Happy hours perjantaina"
-          : title;
+        : title;
     const brunchDate = formatHighlightDate(highlight.startDate, true);
     const brunchText =
       params.locale === "fr"
@@ -187,8 +161,12 @@ export default async function HomePage(props: { params: Promise<{ locale: Locale
 
     const value = (() => {
       if (primaryType === "brunch") return brunchText;
-      if (primaryType === "happy_hour") return publicTitle;
       if (primaryType === "closure") return formatClosureText(highlight.startDate, highlight.endDate);
+      if (primaryType === "special_hours" || primaryType === "happy_hour") {
+        return [formatRange(highlight.startDate, highlight.endDate),
+          highlight.startTime && highlight.endTime ? `${highlight.startTime} – ${highlight.endTime}` : shortText]
+          .filter(Boolean).join(" · ");
+      }
       if (primaryType === "seasonal_special") return formatRange(highlight.startDate, highlight.endDate);
       return shortText;
     })();
@@ -204,12 +182,16 @@ export default async function HomePage(props: { params: Promise<{ locale: Locale
               ? params.locale === "fr" ? "Pause café" : params.locale === "en" ? "Coffee break" : "Tapahtumat"
               : publicTitle;
 
-    const item = { label, value };
-    if (primaryType === "brunch" && brunchOpeningItem) return [item, brunchOpeningItem];
-    return [item];
+    return { label, value };
   }).filter((item) => Boolean(item.label?.trim() && item.value?.trim()));
 
-  const nowItems = highlightItems;
+  const seasonal = weeklyHighlights.find((entry) =>
+    entry.types.includes("seasonal_special") && entry.startDate <= today && entry.endDate >= today);
+  const focused = brunchHighlight ? highlightItems[0] : undefined;
+  const featured = seasonal ? {
+    title: getLocalizedHighlightTitle(seasonal, params.locale),
+    description: getLocalizedHighlightShortText(seasonal, params.locale),
+  } : focused ? { title: focused.label, description: focused.value } : undefined;
   const brunchPriceValue = params.locale === "fi" ? "45 € / henkilö" : siteSettings.brunch.price;
 
   return (
@@ -300,8 +282,8 @@ export default async function HomePage(props: { params: Promise<{ locale: Locale
             <EventHighlight
               title={content.now.title}
               subtitle={content.now.subtitle}
-              items={nowItems}
-              locale={params.locale}
+              items={highlightItems}
+              featured={featured}
             />
           </FadeIn>
         </div>
