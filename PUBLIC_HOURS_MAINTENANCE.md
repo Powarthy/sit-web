@@ -3,6 +3,20 @@
 ## Vue d'ensemble
 Système de synchronisation automatique des horaires publics entre le planning interne et le site web.
 
+### Source ToqueHub
+
+Le récepteur HTTPS `POST /api/internal/toquehub-hours-sync` écrit un instantané
+dans Netlify Blobs. Le jeton `TOQUEHUB_HOURS_SYNC_TOKEN` de Netlify est partagé
+avec ToqueHub. La route accepte entre 7 et 90 jours civils consécutifs. Régler
+ToqueHub sur 14 jours et programmer un rafraîchissement quotidien.
+
+Le site affiche les sept prochains jours de ToqueHub lorsqu’un instantané de
+moins de 48 heures les couvre. Les composants des pages et du pied de page
+utilisent alors les mêmes libellés, langues et styles qu’avant. En l’absence
+d’un instantané actuel, le site reprend la source planning et ses secours
+habituels. Pour arrêter le basculement, mettre `TOQUEHUB_HOURS_ENABLED=false`
+dans les variables de production Netlify.
+
 ---
 
 ## 🔧 Configuration globale

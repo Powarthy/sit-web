@@ -10,6 +10,7 @@ export type PublicHoursDay = {
   closeTime: string | null;
   noteType?: string | null;
   noteText?: string | null;
+  noteTextI18n?: Partial<Record<Locale, string>>;
   source?: string;
 };
 
@@ -19,6 +20,8 @@ export type PlanningHoursPayload = {
 };
 
 const STORAGE_KEY = "planning-hours";
+const TOQUEHUB_STORAGE_KEY = "toquehub-hours";
+const TOQUEHUB_MAX_AGE_MS = 48 * 60 * 60 * 1000;
 const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
 
 const defaultPayload: PlanningHoursPayload = {
@@ -213,6 +216,22 @@ export const writePlanningHours = async (payload: PlanningHoursPayload) => {
   await writeJson(STORAGE_KEY, deduplicated);
 };
 
+export const writeToqueHubHours = (payload: PlanningHoursPayload) =>
+  writeJson(TOQUEHUB_STORAGE_KEY, payload);
+
+const readCurrentToqueHubHours = async (today: string) => {
+  if (!process.env.TOQUEHUB_HOURS_SYNC_TOKEN || process.env.TOQUEHUB_HOURS_ENABLED === "false") {
+    return null;
+  }
+  const payload = await readJson<PlanningHoursPayload>(TOQUEHUB_STORAGE_KEY, defaultPayload);
+  const age = Date.now() - Date.parse(payload.generatedAt);
+  if (!(age >= -300_000 && age <= TOQUEHUB_MAX_AGE_MS) || !Array.isArray(payload.days)) {
+    return null;
+  }
+  const days = payload.days.filter((day) => day.date >= today).slice(0, 7);
+  return days.length === 7 && days[0].date === today ? { ...payload, days } : null;
+};
+
 export const validatePlanningHours = (payload: PlanningHoursPayload) => {
   const errors: string[] = [];
   if (!payload || typeof payload !== "object") {
@@ -244,9 +263,9 @@ export const validatePlanningHours = (payload: PlanningHoursPayload) => {
 };
 
 export const getPublicHoursForLocale = async (locale: Locale) => {
-  const livePayload = await fetchLivePlanningHours(locale);
-  const storedPayload = livePayload ? null : await readPlanningHours();
   const today = getTodayDateKey();
+  const livePayload = (await readCurrentToqueHubHours(today)) ?? (await fetchLivePlanningHours(locale));
+  const storedPayload = livePayload ? null : await readPlanningHours();
   const days = livePayload?.days || storedPayload?.days.filter((day) => day.date >= today) || [];
 
   if (!days.length) {
@@ -274,7 +293,9 @@ export const getPublicHoursForLocale = async (locale: Locale) => {
         : day.isOpen
           ? openLabels[locale]
           : closedLabels[locale];
-    const noteText = day.noteType ? noteLabels[locale]?.[day.noteType] ?? day.noteText ?? "" : day.noteText ?? "";
+    const noteText = day.noteType
+      ? noteLabels[locale]?.[day.noteType] ?? day.noteTextI18n?.[locale] ?? day.noteText ?? ""
+      : day.noteTextI18n?.[locale] ?? day.noteText ?? "";
     const note = usesDefaultBrunchHours
       ? " (Brunch)"
       : !isClosure && noteText
