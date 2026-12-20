@@ -6,7 +6,7 @@ export default function EventHighlight({
 }: {
   title: string;
   subtitle: string;
-  items: { label: string; value: string; meta?: string }[];
+  items: { id: string; label: string; value: string; meta?: string }[];
   featured?: { title: string; description: string };
 }) {
   
@@ -25,10 +25,10 @@ export default function EventHighlight({
         </div>}
       </div>
       
-      <div className="border-t border-espresso/10">
+      {items.length > 0 && <div className="border-t border-espresso/10">
         {items.map((item) => (
           <div 
-            key={`${item.label}:${item.value}`}
+            key={item.id}
             className="group flex flex-col md:flex-row md:items-center justify-between py-8 border-b border-espresso/10 transition-colors hover:bg-white/40 px-4 md:px-8 -mx-4 md:-mx-8"
           >
             <div className="w-full md:w-1/3 mb-2 md:mb-0">
@@ -48,7 +48,7 @@ export default function EventHighlight({
             </div>
           </div>
         ))}
-      </div>
+      </div>}
 
       {featured && <div className="mt-16 flex flex-col md:flex-row gap-6 items-start md:items-center bg-espresso/5 p-8 md:p-10">
         <div className="w-12 h-12 rounded-full border border-gold/30 flex items-center justify-center shrink-0">

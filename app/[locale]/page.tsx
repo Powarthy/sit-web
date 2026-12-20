@@ -182,7 +182,7 @@ export default async function HomePage(props: { params: Promise<{ locale: Locale
               ? params.locale === "fr" ? "Pause café" : params.locale === "en" ? "Coffee break" : "Tapahtumat"
               : publicTitle;
 
-    return { label, value };
+    return { id: highlight.id, label, value };
   }).filter((item) => Boolean(item.label?.trim() && item.value?.trim()));
 
   const seasonal = weeklyHighlights.find((entry) =>
@@ -282,7 +282,7 @@ export default async function HomePage(props: { params: Promise<{ locale: Locale
             <EventHighlight
               title={content.now.title}
               subtitle={content.now.subtitle}
-              items={highlightItems}
+              items={focused && !seasonal ? highlightItems.slice(1) : highlightItems}
               featured={featured}
             />
           </FadeIn>
