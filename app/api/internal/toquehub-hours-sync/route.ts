@@ -2,6 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { validatePlanningHours, writeToqueHubHours } from "../../../../lib/planning-hours";
 import type { PlanningHoursPayload } from "../../../../lib/planning-hours";
+import { validatePlanningPayload } from "../../../../lib/planning-highlights";
 
 const clockTime = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 const weekdays = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
@@ -26,6 +27,13 @@ export async function POST(request: Request) {
   const valid = validatePlanningHours(payload);
   if (!valid.isValid || payload.days.length < 7 || payload.days.length > 90) {
     return NextResponse.json({ error: "Invalid hours snapshot" }, { status: 400 });
+  }
+  if (payload.highlights !== undefined && (!Array.isArray(payload.highlights) ||
+      payload.highlights.length > 500 || !validatePlanningPayload({
+        generatedAt: payload.generatedAt,
+        highlights: payload.highlights,
+      }).isValid)) {
+    return NextResponse.json({ error: "Invalid highlights snapshot" }, { status: 400 });
   }
 
   const firstDay = new Date(`${payload.days[0].date}T00:00:00Z`).getTime();

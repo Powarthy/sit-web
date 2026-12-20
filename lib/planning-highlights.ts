@@ -1,11 +1,15 @@
 import { readJson, writeJson } from "./storage";
+import { getTodayDateKey, readCurrentToqueHubHours } from "./planning-hours";
+import { buildBrunchDatesResponse } from "./brunch-widget";
+import { toquehubReadJson } from "./toquehub-fetch";
 
 export type HighlightType =
   | "brunch"
   | "happy_hour"
   | "closure"
   | "seasonal_special"
-  | "announcement";
+  | "announcement"
+  | "special_hours";
 
 export type PlanningHighlight = {
   id: string;
@@ -149,8 +153,8 @@ export const validatePlanningPayload = (payload: PlanningSyncPayload) => {
   return { isValid: errors.length === 0, errors };
 };
 
-const typeOrder: HighlightType[] = ["brunch", "seasonal_special", "closure", "happy_hour", "announcement"];
-const allowedWeeklyTypes: HighlightType[] = ["happy_hour", "closure", "seasonal_special"];
+const typeOrder: HighlightType[] = ["brunch", "seasonal_special", "closure", "special_hours", "happy_hour", "announcement"];
+const allowedWeeklyTypes: HighlightType[] = ["happy_hour", "closure", "seasonal_special", "special_hours", "announcement"];
 
 const parseDate = (value: string) => new Date(`${value}T00:00:00`);
 const addDays = (date: Date, days: number) => new Date(date.getTime() + days * 24 * 60 * 60 * 1000);
@@ -175,9 +179,10 @@ const getTypeRank = (highlight: PlanningHighlight) => {
 };
 
 export const getWeeklyHighlights = async () => {
-  const { highlights } = await readPlanningHighlights();
-  const today = new Date();
-  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const today = getTodayDateKey();
+  const snapshot = await readCurrentToqueHubHours(today);
+  const highlights = snapshot?.highlights ?? (await readPlanningHighlights()).highlights;
+  const todayStart = parseDate(today);
   const windowEnd = addDays(todayStart, 7);
 
   return highlights
@@ -193,16 +198,29 @@ export const getWeeklyHighlights = async () => {
 };
 
 export const getUpcomingBrunch = async () => {
-  const { highlights } = await readPlanningHighlights();
-  const today = new Date();
-  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-
-  return highlights
-    .map((highlight) => coerceHighlight(highlight))
-    .filter((highlight) => highlight.showOnWebsite !== false)
-    .filter((highlight) => highlight.types.includes("brunch"))
-    .filter((highlight) => parseDate(highlight.endDate) >= todayStart)
-    .sort((a, b) => parseDate(a.startDate).getTime() - parseDate(b.startDate).getTime())[0] ?? null;
+  const today = getTodayDateKey();
+  try {
+    const response = await toquehubReadJson("/api/public/v1/reservations/offers/brunch/availability");
+    if (!response.ok) return null;
+    const brunch = buildBrunchDatesResponse(response.data).items
+      .filter((item) => item.date >= today && item.slots.length)
+      .sort((a, b) => a.date.localeCompare(b.date))[0];
+    if (!brunch) return null;
+    return {
+      id: `toquehub-brunch-${brunch.date}`,
+      types: ["brunch"],
+      title: brunch.title,
+      shortText: "",
+      startDate: brunch.date,
+      endDate: brunch.endDate,
+      startTime: null,
+      endTime: null,
+      slots: brunch.slots,
+      showOnWebsite: true,
+    } satisfies PlanningHighlight;
+  } catch {
+    return null;
+  }
 };
 
 export const getWebsiteHighlights = async () => {
